@@ -9,11 +9,31 @@ const ICON_BASE = "https://ap-south-1.graphassets.com/AEQ42Ga7sTjWPxPil2Xudz";
 
 // Icons carried over from the previous homepage's Research Wing (Hygraph assets).
 const RESEARCH_FEATURES = [
-  { id: 1, label: "GarbhaGudi Scientific Review Committee (GSRC)", icon: `${ICON_BASE}/cmsegtkjg01kx06pns4zf3bme` },
-  { id: 2, label: "GarbhaGudi Ethics Committee (GEC)", icon: `${ICON_BASE}/cmsegtkjg01kx06pns4zf3bme` },
-  { id: 3, label: "Full-fledged Research Lab", icon: `${ICON_BASE}/cmsegtkiv01kt06pn1l3vxz1i` },
-  { id: 4, label: "Subject-Matter Experts", icon: `${ICON_BASE}/cmsegtkib01kp06pnfi8oos89` },
-  { id: 5, label: "Support Teams", icon: `${ICON_BASE}/cmsegtkk301l106pne58pn5td` },
+  {
+    id: 1,
+    label: "GarbhaGudi Scientific Review Committee (GSRC)",
+    icon: `${ICON_BASE}/cmsegtkjg01kx06pns4zf3bme`,
+  },
+  {
+    id: 2,
+    label: "GarbhaGudi Ethics Committee (GEC)",
+    icon: `${ICON_BASE}/cmsegtkjg01kx06pns4zf3bme`,
+  },
+  {
+    id: 3,
+    label: "Full-fledged Research Lab",
+    icon: `${ICON_BASE}/cmsegtkiv01kt06pn1l3vxz1i`,
+  },
+  {
+    id: 4,
+    label: "Subject-Matter Experts",
+    icon: `${ICON_BASE}/cmsegtkib01kp06pnfi8oos89`,
+  },
+  {
+    id: 5,
+    label: "Support Teams",
+    icon: `${ICON_BASE}/cmsegtkk301l106pne58pn5td`,
+  },
 ];
 
 const ResearchContent = () => (
@@ -33,9 +53,9 @@ const ResearchContent = () => (
     </div>
     <p className="text-black font-semibold leading-[27px] text-left sm:text-justify mt-2.5 text-base lg:text-lg">
       The research wing of GGIRHR was set up to conduct various studies that can
-      help in diagnosis, treatment, and improved success rates in ART
-      procedures. In this context, GGIRHR has set up the following to assist its
-      endeavours:
+      help with diagnosis, treatment, and improved success rates in Assisted
+      reproductive technology (ART) procedures. In this context, GGIRHR has set
+      up the following to assist its endeavours:
     </p>
 
     <div className="flex flex-col gap-5 lg:gap-6 xl:gap-[34px] mt-6">

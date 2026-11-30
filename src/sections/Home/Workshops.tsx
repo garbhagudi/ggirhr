@@ -82,10 +82,10 @@ const Workshops = ({ workshops }: { workshops?: Workshop[] }) => {
           Workshops & Professional <span className="font-bold">Training</span>
         </h1>
         <p className="text-[#DEDEDE] font-semibold max-w-[336px] sm:max-w-3xl mx-auto text-center text-[13px] leading-5 sm:text-base sm:leading-normal lg:text-lg">
-          Looking to stay ahead in embryology and reproductive medicine? Explore
-          our upcoming conferences, continuing medical education (CME), and
-          workshop events to keep your knowledge current and your skills
-          evolving.
+          Looking to stay ahead in andrology, embryology and reproductive
+          medicine? Explore our upcoming conferences, continuing medical
+          education (CME), and workshop events to keep your knowledge current
+          and your skills evolving.
         </p>
 
         <Tabs<WorkshopTab>

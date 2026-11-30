@@ -15,7 +15,7 @@ import EventAnnouncementDialog from "sections/Home/EventAnnouncementDialog";
 import { HOME_FEATURE_IMAGE } from "sections/Home/assets";
 
 const PAGE_TITLE =
-  "GGIRHR | Best Embryology, Infertility and Reproductive Medicine Training Institute in India";
+  "Best Andrology, Embryology & Reproductive Medicine Training Institute";
 const PAGE_DESCRIPTION =
   "GarbhaGudi Institute of Reproductive Health & Research is a platform launched by a team of renowned specialists interested in training medical professionals and science students in reproductive medicine and infertility.";
 

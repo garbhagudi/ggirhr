@@ -128,7 +128,7 @@ const AffiliationsAlumni = ({
   collaborations?: LogoItem[];
   alumniCountries?: LogoItem[];
 }) => {
-  const collaborations = useMarquee("left", 35);
+  const collaborations = useMarquee("left", 70);
   const alumni = useMarquee("right", 35);
 
   const hasAffiliations = affiliationItems.length > 0;
@@ -179,7 +179,7 @@ const AffiliationsAlumni = ({
                 >
                   <div
                     ref={collaborations.trackRef}
-                    className="flex w-max items-center gap-6 will-change-transform"
+                    className="flex w-max items-center gap-2 will-change-transform"
                   >
                     {[...collaborationItems, ...collaborationItems].map(
                       (item, i) => (
