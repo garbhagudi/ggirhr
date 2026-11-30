@@ -100,7 +100,7 @@ const ArrowButton = ({
 
 const LogoBox = ({
   item,
-  className = "",
+  className = "w-44",
 }: {
   item: LogoItem;
   className?: string;
