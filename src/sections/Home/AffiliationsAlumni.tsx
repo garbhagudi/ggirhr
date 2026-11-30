@@ -100,12 +100,12 @@ const ArrowButton = ({
 
 const LogoBox = ({
   item,
-  className = "w-44",
+  className = "",
 }: {
   item: LogoItem;
   className?: string;
 }) => (
-  <div className={`relative h-[70px] shrink-0 overflow-hidden ${className}`}>
+  <div className={`relative h-[60px] shrink-0 overflow-hidden ${className}`}>
     <Image
       src={item.image.url}
       alt={item.name}
@@ -141,7 +141,7 @@ const AffiliationsAlumni = ({
           <div
             className={`grid grid-cols-1 gap-10 lg:gap-12 lg:items-start ${
               hasAffiliations && hasCollaborations
-                ? "lg:grid-cols-[4fr_8fr]"
+                ? "lg:grid-cols-[6fr_10fr]"
                 : ""
             }`}
           >
@@ -152,12 +152,12 @@ const AffiliationsAlumni = ({
                     <span className="whitespace-nowrap">Our Affiliations</span>
                   </Pill>
                 </div>
-                <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
+                <div className="flex flex-wrap justify-center gap-2 lg:gap-2">
                   {affiliationItems.map((item) => (
                     <LogoBox
                       key={item.id}
                       item={item}
-                      className="w-40 sm:w-44"
+                      className="w-[60px] sm:w-32"
                     />
                   ))}
                 </div>
