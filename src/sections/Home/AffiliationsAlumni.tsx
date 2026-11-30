@@ -3,8 +3,6 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import SectionShell from "components/ui/SectionShell";
 
-// Both rows come from the single Hygraph `AffilationAlumni` model, split by its
-// `types` field in getServerSideProps — so they share one shape here.
 type LogoItem = { id: string; name: string; image?: { url?: string } };
 
 const Pill = ({ children }: { children: React.ReactNode }) => (
@@ -17,9 +15,6 @@ function useMarquee(direction: "left" | "right", speed = 40) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const pausedRef = useRef(false);
-  // Cached because reading `scrollWidth` forces a layout, and this used to be
-  // read inside the rAF callback — twice per frame across the two tracks.
-  // The item list is static, so it only changes when the track is resized.
   const halfWidthRef = useRef(0);
 
   useEffect(() => {
@@ -103,12 +98,14 @@ const ArrowButton = ({
   </button>
 );
 
-/* The box keeps a fixed width/height and the logo fills it with
-   `object-contain`: the CMS logos range from 71x84 to 218x54, and sizing the
-   box from a logo's intrinsic dimensions would change `scrollWidth` once the
-   images decode — which useMarquee caches once and never re-reads. */
-const LogoBox = ({ item }: { item: LogoItem }) => (
-  <div className="relative h-[70px] w-44 shrink-0 overflow-hidden">
+const LogoBox = ({
+  item,
+  className = "w-44",
+}: {
+  item: LogoItem;
+  className?: string;
+}) => (
+  <div className={`relative h-[70px] shrink-0 overflow-hidden ${className}`}>
     <Image
       src={item.image.url}
       alt={item.name}
@@ -134,8 +131,6 @@ const AffiliationsAlumni = ({
   const hasAffiliations = affiliationItems.length > 0;
   const hasCollaborations = collaborationItems.length > 0;
 
-  // Nothing published in any group — render no section at all rather than an
-  // empty white band, matching the guards in Courses and Blogs.
   if (!hasAffiliations && !hasCollaborations && alumniCountries.length === 0)
     return null;
 
@@ -143,13 +138,10 @@ const AffiliationsAlumni = ({
     <section className="bg-white py-14 lg:py-24">
       {(hasAffiliations || hasCollaborations) && (
         <SectionShell>
-          {/* Affiliations : OJT collaborations at 1:9 on desktop, stacked on
-              smaller screens. `1fr` is `minmax(auto, 1fr)`, so the narrow
-              column still grows to fit its pill and logo. */}
           <div
             className={`grid grid-cols-1 gap-10 lg:gap-12 lg:items-start ${
               hasAffiliations && hasCollaborations
-                ? "lg:grid-cols-[1fr_9fr]"
+                ? "lg:grid-cols-[4fr_8fr]"
                 : ""
             }`}
           >
@@ -160,9 +152,13 @@ const AffiliationsAlumni = ({
                     <span className="whitespace-nowrap">Our Affiliations</span>
                   </Pill>
                 </div>
-                <div className="flex flex-wrap justify-center gap-10">
+                <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
                   {affiliationItems.map((item) => (
-                    <LogoBox key={item.id} item={item} />
+                    <LogoBox
+                      key={item.id}
+                      item={item}
+                      className="w-40 sm:w-44"
+                    />
                   ))}
                 </div>
               </div>
@@ -216,10 +212,6 @@ const AffiliationsAlumni = ({
                 >
                   {[...alumniCountries, ...alumniCountries].map(
                     (country, i) => (
-                      /* `relative` is load-bearing: without it `fill` would resolve to
-                   the ArrowButton wrapper above (the nearest positioned ancestor)
-                   and stack every flag across the whole row — and because that
-                   ancestor exists, Next emits no warning about it. */
                       <div
                         key={`${country.id}-${i}`}
                         className="relative h-16 w-16 sm:h-28 sm:w-28 lg:h-32 lg:w-32 shrink-0 overflow-hidden rounded-full border-2 border-brandBlue bg-gray-100"
