@@ -13,7 +13,7 @@ export default function Banner() {
         priority={true}
       />
 
-      <section className="text-gray-600 body-font">
+      {/* <section className="text-gray-600 body-font">
         <div className="flex pb-4 items-center justify-center flex-col">
           <div className="max-w-7xl lg:w-2/3 w-full px-3 sm:px-0">
             <h1 className="py-8 text-center text-4xl font-heading font-bold text-brandDark">
@@ -50,7 +50,7 @@ export default function Banner() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }
