@@ -14,7 +14,7 @@ export const getStaticProps = async ({ params }) => {
     return graphcms.request(
       `
       query ($slug: String!) {
-        blog: stagingBlog(where: { slug: $slug }) {
+        blog(where: { slug: $slug }) {
           id
           title
           image {
@@ -54,7 +54,7 @@ export async function getStaticPaths() {
   const fetchBlogs = async () => {
     return graphcms.request(`
       {
-        blogs: stagingBlogs {
+        blogs {
           slug
           title
         }
