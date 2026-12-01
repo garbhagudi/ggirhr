@@ -13,6 +13,14 @@ import Pedagogy from "sections/courses/Pedagogy";
 import CourseFaq, { faqPageJsonLd } from "sections/courses/CourseFaq";
 import StudentVoices from "sections/courses/StudentVoices";
 import InfoSection, { InfoItem } from "sections/courses/InfoSection";
+import ClassicCoursePage from "sections/courses/ClassicCoursePage";
+
+/**
+ * `false`: every course uses the previous design with the original `Course`
+ * data. `true`: the redesigned page, preferring `StagingCourse` data and
+ * falling back to `Course`. Flip this one flag to switch the whole site.
+ */
+const USE_NEW_COURSE_PAGE = false;
 
 const SECTION_FRAGMENT = `
   fragment SectionFields on Section {
@@ -31,6 +39,11 @@ const SECTION_FIELDS = `
   benefits { ...SectionFields }
   pedagogy { ...SectionFields }
 `;
+
+// The classic page renders none of the sections, so `Course` queries skip them
+// (and their unused fragment, which GraphQL would reject) unless the flag is on.
+const COURSE_SECTION_FIELDS = USE_NEW_COURSE_PAGE ? SECTION_FIELDS : "";
+const COURSE_SECTION_FRAGMENT = USE_NEW_COURSE_PAGE ? SECTION_FRAGMENT : "";
 
 const hasText = (node: any): boolean =>
   !!node?.text?.trim() || (node?.children ?? []).some(hasText);
@@ -167,11 +180,17 @@ const CoursePage = ({ course, professionals }) => {
           dangerouslySetInnerHTML={addFAQJsonLd()}
         />
       </Head>
-      <FellowshipBanner course={course} professionals={professionals} />
-      <CourseStats course={course} />
-      {orderedSections(course)}
-      <StudentVoices />
-      <CourseCta slug={course?.slug} />
+      {USE_NEW_COURSE_PAGE ? (
+        <>
+          <FellowshipBanner course={course} professionals={professionals} />
+          <CourseStats course={course} />
+          {orderedSections(course)}
+          <StudentVoices />
+          <CourseCta slug={course?.slug} />
+        </>
+      ) : (
+        <ClassicCoursePage course={course} />
+      )}
     </div>
   );
 };
@@ -231,80 +250,83 @@ export const getStaticProps = async ({ params }: { params: any }) => {
         courseJson
         videoId
         youtubeVideos
-        ${SECTION_FIELDS}
+        ${COURSE_SECTION_FIELDS}
       }
     }
-    ${SECTION_FRAGMENT}
+    ${COURSE_SECTION_FRAGMENT}
   `;
 
   const variables = {
     pageSlug: params.slug,
   };
 
+  // The new design's extra data: teachers for the banner, and StagingCourse first.
   let professionals = [];
-  try {
-    const fetchTeachers = async () =>
-      graphQLClient.request(gql`
-        query {
-          teachers(orderBy: order_ASC, first: 20) {
-            id
-            name
-            image {
-              url
+  if (USE_NEW_COURSE_PAGE) {
+    try {
+      const fetchTeachers = async () =>
+        graphQLClient.request(gql`
+          query {
+            teachers(orderBy: order_ASC, first: 20) {
+              id
+              name
+              image {
+                url
+              }
             }
           }
-        }
-      `);
-    const data = await throttledFetch(fetchTeachers);
-    professionals = (data?.teachers || [])
-      .filter((teacher) => teacher.image?.url)
-      .slice(0, 4);
-  } catch (error) {
-    console.error('Error fetching teachers:', error);
-  }
+        `);
+      const data = await throttledFetch(fetchTeachers);
+      professionals = (data?.teachers || [])
+        .filter((teacher) => teacher.image?.url)
+        .slice(0, 4);
+    } catch (error) {
+      console.error('Error fetching teachers:', error);
+    }
 
-  const stagingQuery = gql`
-    query ($pageSlug: String!) {
-      stagingCourse(where: { slug: $pageSlug }) {
-        id
-        title
-        subTitle
-        slug
-        numberOfBatchesPerYear
-        numberOfStudentIntakePerBatch
-        duration
-        fees
-        courseImage {
-          url
+    const stagingQuery = gql`
+      query ($pageSlug: String!) {
+        stagingCourse(where: { slug: $pageSlug }) {
+          id
+          title
+          subTitle
+          slug
+          numberOfBatchesPerYear
+          numberOfStudentIntakePerBatch
+          duration
+          fees
+          courseImage {
+            url
+          }
+          description
+          metaDescription
+          metaKeywords
+          metaTitle
+          faqJson
+          videoId
+          youtubeVideos
+          ${SECTION_FIELDS}
         }
-        description
-        metaDescription
-        metaKeywords
-        metaTitle
-        faqJson
-        videoId
-        youtubeVideos
-        ${SECTION_FIELDS}
       }
-    }
-    ${SECTION_FRAGMENT}
-  `;
+      ${SECTION_FRAGMENT}
+    `;
 
-  try {
-    const fetchStagingCourse = async () =>
-      graphQLClient.request(stagingQuery, variables);
-    const data = await throttledFetch(fetchStagingCourse);
-    if (data?.stagingCourse) {
-      return {
-        props: {
-          course: withoutEmptyBlocks(data.stagingCourse),
-          professionals,
-        },
-        revalidate: 180,
-      };
+    try {
+      const fetchStagingCourse = async () =>
+        graphQLClient.request(stagingQuery, variables);
+      const data = await throttledFetch(fetchStagingCourse);
+      if (data?.stagingCourse) {
+        return {
+          props: {
+            course: withoutEmptyBlocks(data.stagingCourse),
+            professionals,
+          },
+          revalidate: 180,
+        };
+      }
+    } catch (error) {
+      console.error('Error fetching staging course data:', error);
     }
-  } catch (error) {
-    console.error('Error fetching staging course data:', error);
   }
 
   // Fetch the data with throttling
@@ -346,10 +368,10 @@ export const getStaticProps = async ({ params }: { params: any }) => {
             faqJson
             courseJson
             videoId
-            ${SECTION_FIELDS}
+            ${COURSE_SECTION_FIELDS}
           }
         }
-        ${SECTION_FRAGMENT}
+        ${COURSE_SECTION_FRAGMENT}
       `;
       try {
         const fetchCourseWithoutVideos = async () => graphQLClient.request(queryWithoutVideos, variables);
@@ -438,19 +460,21 @@ export const getStaticPaths = async () => {
   }
 
   let stagingCourses = [];
-  try {
-    const fetchStagingCourses = async () =>
-      graphQLClient.request(gql`
-        query {
-          stagingCourses {
-            slug
+  if (USE_NEW_COURSE_PAGE) {
+    try {
+      const fetchStagingCourses = async () =>
+        graphQLClient.request(gql`
+          query {
+            stagingCourses {
+              slug
+            }
           }
-        }
-      `);
-    const data = await throttledFetch(fetchStagingCourses);
-    stagingCourses = data?.stagingCourses || [];
-  } catch (error) {
-    console.error('Error fetching staging courses:', error);
+        `);
+      const data = await throttledFetch(fetchStagingCourses);
+      stagingCourses = data?.stagingCourses || [];
+    } catch (error) {
+      console.error('Error fetching staging courses:', error);
+    }
   }
 
   const slugs = new Set(
