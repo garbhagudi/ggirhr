@@ -239,7 +239,7 @@ export function About({
                 `}
           >
             <span
-              className="hover:text-white"
+              className="hover:text-white whitespace-nowrap"
               onClick={() => setIsPopoverOpen(false)}
             >
               About
@@ -311,7 +311,7 @@ export function Contact({
                 `}
           >
             <span
-              className="hover:text-white"
+              className="hover:text-white whitespace-nowrap"
               onClick={() => setIsPopoverOpen(false)}
             >
               Contact
@@ -451,7 +451,7 @@ export function Courses({
                 `}
             >
               <div
-                className=""
+                className="whitespace-nowrap"
                 onClick={() => setIsPopoverOpen(!isPopoverOpen)}
               >
                 Courses & Programs <ChevronDownIcon className="inline-block ml-1" />

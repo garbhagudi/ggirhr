@@ -24,7 +24,7 @@ const renderNavLink = (
   { href, label, activeFontContent }: (typeof NAV_LINKS)[number],
   pathname: string
 ) => (
-  <Link key={href} href={href} passHref>
+  <Link key={href} href={href} passHref className='whitespace-nowrap'>
     <span
       className={
         pathname == href
@@ -76,7 +76,7 @@ const Header = () => {
                 </Link>
               </div>
               <div className='hidden xl:flex items-center gap-[25px]'>
-                <div className='flex items-center space-x-4 pt-4 flex-1 gap:8 2xl:gap-11'>
+                <div className='flex items-center space-x-2 min-[1360px]:space-x-4 pt-4 flex-1 gap:8 2xl:gap-11'>
                   {renderNavLink(HOME_LINK, router.pathname)}
                   <span className='text-gray-900 hover:bg-primaryBlue hover:text-white rounded-2xl px-3 py-2 text-sm'>
                     <About setIsPopoverOpen={setIsPopoverOpen} />
