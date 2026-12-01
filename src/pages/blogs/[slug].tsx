@@ -223,18 +223,20 @@ const BlogPage = ({ blog }) => {
                   {blog?.teacher?.name}
                 </span>
               </h1>
-              <figure>
-                <Image
-                  className='w-full rounded-lg mt-10 mb-5'
-                  src={blog?.image?.url}
-                  alt={blog?.title}
-                  width={800}
-                  height={500}
-                  sizes='(max-width: 640px) 90vw, 100vw'
-                  loading='lazy'
-                />
-              </figure>
-              <div>
+              {blog?.image?.url && (
+                <figure>
+                  <Image
+                    className='w-full rounded-lg mt-10 mb-5'
+                    src={blog.image.url}
+                    alt={blog?.title}
+                    width={800}
+                    height={500}
+                    sizes='(max-width: 640px) 90vw, 100vw'
+                    loading='lazy'
+                  />
+                </figure>
+              )}
+              <div className='blog-content'>
                 <RichText content={blog?.content?.raw.children} />
               </div>
               <div></div>
