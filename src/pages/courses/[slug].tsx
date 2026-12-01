@@ -20,8 +20,16 @@ import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import { YouTubeIcon } from "lib/svg";
 import YouTubeVideoCarousel from "components/courses/YouTubeVideoCarousel";
 
+const OG_TRANSFORM = "resize=width:1200,height:630,fit:crop/quality=value:70/output=format:jpeg";
+const ogImageUrl = (url?: string) => {
+  if (!url) return undefined;
+  const i = url.lastIndexOf("/");
+  return `${url.slice(0, i)}/${OG_TRANSFORM}${url.slice(i)}`;
+};
+
 const CoursePage = ({ course }) => {
   const courseSlug = usePathname();
+  const ogImage = ogImageUrl(course?.courseImage?.url);
 
   function addCourseJsonLd() {
     if (!course?.courseJson) return { __html: "" };
@@ -100,10 +108,10 @@ const CoursePage = ({ course }) => {
         <meta property="og:url" content="https://ggirhr.com" />
         <meta property="og:description" content={course?.metaDescription?.slice(0, 180) || course?.description?.text?.slice(0, 180)} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={course?.courseImage?.url} />
-        <meta property="og:image:secure_url" content={course?.courseImage?.url} />
-        <meta property="og:image:width" content="800" />
-        <meta property="og:image:height" content="500" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:secure_url" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/jpeg" />
         {/* Twitter*/}
         <meta name="twitter:card" content="summary_large_image" />
@@ -112,7 +120,7 @@ const CoursePage = ({ course }) => {
           name="twitter:title"
           content={`${course?.metaTitle || course?.title} | GGIRHR`}
         />
-        <meta name="twitter:image" content={course?.courseImage?.url} />
+        <meta name="twitter:image" content={ogImage} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={addCourseJsonLd()}
