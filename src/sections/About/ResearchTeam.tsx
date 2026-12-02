@@ -9,11 +9,11 @@ const RESEARCH_IMAGE_MOBILE = "/images/about/research-team-mobile.png";
 const RESEARCH_ALT = "Researchers at a microscope and computer in the GarbhaGudi laboratory";
 
 const RESEARCH_TEAM_POINTS = [
-  "Expert team of clinicians trained in reproductive medicine from reputed institutions. They follow standard treatment protocols in ART coupled with innovative process improvements to improve success rates in all aspects of ART. They are committed to conducting prospective and retrospective studies to help improve treatment and ART outcomes.",
+  "Expert team of clinicians trained in reproductive medicine from reputed institutions. They follow standard treatment protocols in Assisted Reproductive Technology (ART) coupled with innovative process improvements to improve success rates in all aspects of Assisted Reproductive Technology (ART). They are committed to conducting prospective and retrospective studies to help improve treatment and Assisted Reproductive Technology (ART) outcomes.",
   "A capable, knowledgeable, and experienced group of skilled embryologists who follow advanced techniques to improve embryology outcomes. They regularly conduct workshops, participate in conferences, andrology & embryology training programs. They are keen on research activities and conducting studies to analyse, predict and improve IVF outcomes.",
   "A team of epidemiologists, statisticians, and research co-coordinators to help formulate, collect data, and analyse the research studies.",
   "An internal ethical committee of eminent people in their specified areas as per the DCGI guidelines. Regular meetings of the ethical committee are conducted every 6-8 weeks to discuss and approve new projects, review existing projects (if needed), and suggest any necessary corrections.",
-  "State of the ART software to collect the patient data and analyse the results to develop actionable insights.",
+  "State of the Assisted Reproductive Technology (ART) software to collect the patient data and analyse the results to develop actionable insights.",
   "We have got full-time staff to digitize the patient's clinical data to help in collecting data for the research work.",
 ];
 

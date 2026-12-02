@@ -54,7 +54,7 @@ const ResearchContent = () => (
     <p className="text-black font-semibold leading-[27px] text-left sm:text-justify mt-2.5 text-base lg:text-lg">
       The research wing of GGIRHR was set up to conduct various studies that can
       help with diagnosis, treatment, and improved success rates in Assisted
-      reproductive technology (ART) procedures. In this context, GGIRHR has set
+      Reproductive Technology (ART) procedures. In this context, GGIRHR has set
       up the following to assist its endeavours:
     </p>
 

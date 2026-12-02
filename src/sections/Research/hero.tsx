@@ -24,7 +24,7 @@ const Hero = () => {
               </div>
               All inclusively our mission is to broaden and flourish magnificent
               trail blazing, internationally competitive research, with focus on
-              clearly defined clinical problems in both male and female ART
+              clearly defined clinical problems in both male and female Assisted Reproductive Technology (ART)
               patients beneficial to provide translational transfer and support
               to all our clinics for the benefit of assisted reproduction
               patients worldwide.

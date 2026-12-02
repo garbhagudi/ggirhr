@@ -64,7 +64,7 @@ const WhyGgirhrRow = () => (
         (GGIRHR) is our venture to address this lacuna by offering micro,
         short-term, medium-term courses, and fellowship programs, recognized by
         Rajiv Gandhi Institute of Health Sciences (RGUHS) and Indian Medical
-        Association Academy of Medical Specialities (IMA-AMS), in Clinical ART,
+        Association Academy of Medical Specialities (IMA-AMS), in Clinical Assisted Reproductive Technology (ART),
         Embryology, and Obstetric Ultrasound that cater to the needs of a busy
         practitioner.
       </p>
@@ -85,7 +85,7 @@ const OurStoryRow = () => (
         and infertility to clinicians, embryologists, sonologists, and students
         with a relevant science background. We believe in training enthusiastic
         minds to excel in their desired field. Our infertility courses aim to
-        impart systematic elucidation of all facets of the ART treatments, such
+        impart systematic elucidation of all facets of the Assisted Reproductive Technology (ART) treatments, such
         as IVF, featuring hands-on IVF training and fellowship programs in
         Reproductive Medicine for postgraduate doctors. Moreover, GGIRHR&apos;s
         courses and programs are beneficial in providing insights into the

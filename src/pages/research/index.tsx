@@ -17,7 +17,7 @@ const IndexPage = () => {
         <meta name='title' content='Research and Journals | GGIRHR' />
         <meta
           name='description'
-          content='The research wing of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in ART procedures.'
+          content='The research wing of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in Assisted Reproductive Technology (ART) procedures.'
         />
 
         {/* Open Graph / Facebook */}
@@ -27,7 +27,7 @@ const IndexPage = () => {
         <meta property='og:url' content='https://ggirhr.com' />
         <meta
           property='og:description'
-          content='The research wing of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in ART procedures.'
+          content='The research wing of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in Assisted Reproductive Technology (ART) procedures.'
         />
         <meta property='og:type' content='website' />
         <meta property='og:image' content='' />
@@ -39,7 +39,7 @@ const IndexPage = () => {
         <meta name='twitter:title' content='Research and Journals | GGIRHR' />
         <meta
           name='twitter:description'
-          content='The research division of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in ART procedures.'
+          content='The research division of GGIRHR was set up to conduct various studies that can help in diagnosis, treatment, and improved success rates in Assisted Reproductive Technology (ART) procedures.'
         />
         <meta name='twitter:image' content='' />
       </Head>
